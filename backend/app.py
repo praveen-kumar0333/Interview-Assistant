@@ -1,5 +1,4 @@
-# from flask import Flask,request,jsonify
-from flask import Flask, request, jsonify, Response
+from flask import Flask,request,jsonify
 from flask_cors import CORS
 from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
@@ -12,14 +11,7 @@ import requests
 import tempfile
 import json
 
-# load_dotenv()
-from pathlib import Path
-
-
-
-env_path = Path(__file__).resolve().parent / ".env"
-load_dotenv(dotenv_path=env_path)
-
+load_dotenv()
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 MURF_API_KEY = os.getenv("MURF_API_KEY")
@@ -32,22 +24,20 @@ model = init_chat_model(
     api_key=GOOGLE_API_KEY
 )
 
-print("API:", GOOGLE_API_KEY)
-
 agent = create_agent(
     model=model,
     tools=[],
     checkpointer=checkpointer
 )
 
-# checkpointer = ""
+checkpointer = ""
 
 model = init_chat_model(
     "google_genai:gemini-2.5-flash",
     api_key=GOOGLE_API_KEY
 )
 
-# agent = ""
+agent = ""
 
 question_count = 0
 current_subject = ""
